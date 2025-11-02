@@ -7,7 +7,12 @@
     "dev": "tsx watch ./bin/www.ts",
     "build": "tsc",
     "start": "node ./dist/bin/www.js",
-    "kill": "pkill -f 'tsx watch' || true"
+    "kill": "pkill -f 'tsx watch' || true",
+    "test": "npm run test:db:setup && vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "npm run test:db:setup && vitest run --coverage",
+    "test:db:setup": "dotenv -e .env.test -- prisma migrate deploy",
+    "test:db:reset": "dotenv -e .env.test -- prisma migrate reset --force"
   },
   "dependencies": {
     "@prisma/client": "^6.18.0",
@@ -24,8 +29,13 @@
     "@types/express": "^4.17.21",
     "@types/morgan": "^1.9.9",
     "@types/node": "^22.10.5",
+    "@types/supertest": "^6.0.3",
+    "@vitest/coverage-v8": "^4.0.6",
+    "dotenv-cli": "^11.0.0",
     "prisma": "^6.18.0",
+    "supertest": "^7.1.4",
     "tsx": "^4.19.2",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.6"
   }
 }
