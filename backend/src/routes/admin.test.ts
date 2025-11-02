@@ -101,3 +101,56 @@ describe.sequential('Blacklist Management', () => {
 			.expect(200);
 	});
 });
+
+describe.sequential('GET /api/admin/stats/:shortCode', () => {
+	it('returns stats with no clicks', async () => {
+		await createTestUrl('nostats', 'https://example.com');
+
+		const response = await request(app)
+			.get('/api/admin/stats/nostats')
+			.set('Authorization', authHeader)
+			.expect(200);
+
+		expect(response.body.shortCode).toBe('nostats');
+		expect(response.body.originalUrl).toBe('https://example.com');
+		expect(response.body.totalClicks).toBe(0);
+		expect(response.body.uniqueVisitors).toBe(0);
+		expect(response.body.clicks).toEqual([]);
+	});
+
+	it('returns detailed stats with click data', async () => {
+		const url = await createTestUrl('withclicks', 'https://example.com');
+
+		await request(app)
+			.get('/withclicks')
+			.set('User-Agent', 'Browser A')
+			.set('Referer', 'https://referer-a.com')
+			.expect(301);
+
+		await request(app)
+			.get('/withclicks')
+			.set('User-Agent', 'Browser B')
+			.set('Referer', 'https://referer-b.com')
+			.expect(301);
+
+		const response = await request(app)
+			.get('/api/admin/stats/withclicks')
+			.set('Authorization', authHeader)
+			.expect(200);
+
+		expect(response.body.shortCode).toBe('withclicks');
+		expect(response.body.totalClicks).toBe(2);
+		expect(response.body.uniqueVisitors).toBe(1);
+		expect(response.body.clicks).toHaveLength(2);
+		expect(response.body.clicks[0]).toHaveProperty('clickedAt');
+		expect(response.body.clicks[0]).toHaveProperty('userAgent');
+		expect(response.body.clicks[0]).toHaveProperty('referer');
+	});
+
+	it('returns 404 for non-existent short code', async () => {
+		await request(app)
+			.get('/api/admin/stats/notfound')
+			.set('Authorization', authHeader)
+			.expect(404);
+	});
+});
