@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Url {
+  id          String    @id @default(cuid())
+  shortCode   String    @unique @map("short_code")
+  originalUrl String    @map("original_url")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  revokedAt   DateTime? @map("revoked_at")
+  clicks      Click[]
+
+  @@index([shortCode])
+  @@index([createdAt])
+  @@map("urls")
+}
+
+model Click {
+  id         String   @id @default(cuid())
+  urlId      String   @map("url_id")
+  hashedIp   String   @map("hashed_ip")
+  userAgent  String?  @map("user_agent")
+  referer    String?
+  clickedAt  DateTime @default(now()) @map("clicked_at")
+  url        Url      @relation(fields: [urlId], references: [id], onDelete: Cascade)
+
+  @@index([urlId])
+  @@index([clickedAt])
+  @@map("clicks")
+}
+
+model BlacklistedDomain {
+  id        String   @id @default(cuid())
+  domain    String   @unique
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("blacklisted_domains")
+}
