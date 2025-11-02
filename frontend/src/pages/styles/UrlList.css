@@ -1,0 +1,123 @@
+.url-list {
+	padding: 2rem;
+	max-width: 1400px;
+	margin: 0 auto;
+}
+
+.url-list h1 {
+	margin-top: 0;
+	margin-bottom: 1.5rem;
+	color: #212529;
+}
+
+.url-list-loading,
+.url-list-error,
+.url-list-empty {
+	padding: 2rem;
+	text-align: center;
+}
+
+.url-list-error {
+	color: #dc3545;
+}
+
+.url-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 1rem;
+	background: white;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.url-table thead {
+	background-color: #f8f9fa;
+}
+
+.url-table thead th {
+	text-align: left;
+	padding: 1rem;
+	font-weight: 600;
+	color: #495057;
+	border-bottom: 2px solid #dee2e6;
+}
+
+.url-table thead th:nth-child(3),
+.url-table thead th:nth-child(6) {
+	text-align: right;
+}
+
+.url-table thead th:last-child {
+	text-align: center;
+}
+
+.url-table tbody tr {
+	border-bottom: 1px solid #dee2e6;
+	transition: background-color 0.2s;
+}
+
+.url-table tbody tr:hover {
+	background-color: #f8f9fa;
+}
+
+.url-table tbody td {
+	padding: 1rem;
+}
+
+.url-table tbody td:nth-child(3) {
+	text-align: right;
+	font-weight: 500;
+}
+
+.url-table tbody td:last-child {
+	text-align: center;
+}
+
+.url-short-code {
+	color: #007bff;
+	text-decoration: none;
+	font-weight: 500;
+}
+
+.url-short-code:hover {
+	text-decoration: underline;
+}
+
+.url-original {
+	max-width: 400px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: #6c757d;
+}
+
+.url-status-active {
+	color: #28a745;
+	font-weight: 500;
+}
+
+.url-status-revoked {
+	color: #dc3545;
+	font-weight: 500;
+}
+
+.url-revoke-button {
+	padding: 0.5rem 1rem;
+	background-color: #dc3545;
+	color: white;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 0.875rem;
+	font-weight: 500;
+	transition: background-color 0.2s;
+}
+
+.url-revoke-button:hover {
+	background-color: #c82333;
+}
+
+.url-revoke-button:active {
+	background-color: #bd2130;
+}

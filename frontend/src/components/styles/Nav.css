@@ -1,0 +1,44 @@
+.nav {
+	background-color: #343a40;
+	color: white;
+	padding: 1rem 2rem;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nav-links {
+	display: flex;
+	gap: 2rem;
+	align-items: center;
+}
+
+.nav-link {
+	color: white;
+	text-decoration: none;
+	transition: opacity 0.2s;
+}
+
+.nav-link:hover {
+	opacity: 0.8;
+}
+
+.nav-brand {
+	font-weight: bold;
+	font-size: 1.1rem;
+}
+
+.nav-logout {
+	background-color: transparent;
+	color: white;
+	border: 1px solid white;
+	border-radius: 4px;
+	padding: 0.5rem 1rem;
+	cursor: pointer;
+	transition: background-color 0.2s;
+}
+
+.nav-logout:hover {
+	background-color: rgba(255, 255, 255, 0.1);
+}

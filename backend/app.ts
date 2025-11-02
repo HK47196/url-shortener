@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
+import cors from 'cors';
 import logger from 'morgan';
 import apiRouter from './src/routes/api';
 import adminRouter from './src/routes/admin';
@@ -8,6 +9,7 @@ import { apiLimiter, adminLimiter } from './src/middleware/rateLimit';
 
 const app = express();
 
+app.use(cors());
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({extended: false}));
